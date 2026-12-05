@@ -9,6 +9,8 @@ marketing last.** Every optimization I ship is bounded by an empirical benchmark
 hardware, committed as CSV/JSON, and reproducible by command — because a number that can't be traced
 to an artifact doesn't exist.
 
+**Role fit:** LLM inference & serving engineer (Python / PyTorch / Triton) — engines, gateways, routing, KV quantization.
+
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ammmanism)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ammmanism)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ammmanism@gmail.com)
