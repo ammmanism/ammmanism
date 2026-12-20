@@ -1,0 +1,39 @@
+# Every headline number must point at a committed artifact.
+# Checked by scripts/check_resume_claims.py (CI: .github/workflows/claims-check.yml).
+# `where` runs per CSV row; `assert` runs once over the matched rows.
+
+claims:
+  - claim: "Gateway overhead p50 = 10.5 ms (500 paired samples)"
+    repo: llm-gateway
+    ref: main
+    artifact: data/evidence/gateway_overhead_benchmark.csv
+    where: 'path == "gateway_http"'
+    assert: 'n_rows == 1 and round(col("p50_ms")[0], 1) == 10.5'
+
+  - claim: "$0.00 overspend across 200 concurrent reservations"
+    repo: llm-gateway
+    ref: main
+    artifact: data/evidence/budget_atomic_race.csv
+    where: 'scenario == "redis_two_workers"'
+    assert: 'n_rows == 1 and col("overspend_usd")[0] == 0 and col("operations")[0] == 200'
+
+  - claim: "0% hard-negative false positives at threshold 0.85"
+    repo: llm-gateway
+    ref: main
+    artifact: data/evidence/semantic_threshold_sweep.csv
+    where: 'threshold == 0.85'
+    assert: 'n_rows == 1 and col("hard_negative_false_positive_rate")[0] == 0'
+
+  - claim: "fast-gpt-lab 2.25x KV-cache decode"
+    repo: fast-gpt-lab
+    ref: main
+    artifact: benchmarks/results/colab_tesla_t4_20261203_110033_train_decode.csv
+    where: 'bench == "decode" and setting == "kv_cache" and metric == "speedup_x"'
+    assert: 'n_rows == 1 and col("value")[0] == 2.25'
+
+  - claim: "miniserve 200/200 HuggingFace greedy parity"
+    repo: miniserve
+    ref: main
+    artifact: bench/data/parity_report.csv
+    where: 'prompts == 200'
+    assert: 'n_rows == 2 and min(col("matched")) == 200 and max(col("matched")) == 200'
