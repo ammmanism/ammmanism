@@ -24,20 +24,20 @@ to an artifact doesn't exist.
 <!-- LEDGER:START -->
 | Repository | PR | Subsystem & Invariant Fixed | Status |
 |---|---|---|---|
-| [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#59883](https://github.com/BerriAI/litellm/pull/59883) | fix(proxy): preserve known cost and usage on post-call rejection | in review |
-| [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#32896](https://github.com/BerriAI/litellm/pull/32896) | Support max_retries for non-OpenAI/Azure providers | closed (feedback incorporated) |
-| [bentoml/BentoML](https://github.com/bentoml/BentoML) | [#5657](https://github.com/bentoml/BentoML/pull/5657) | fix: sanitize docker.env values to prevent Dockerfile injection | closed (feedback incorporated) |
-| [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | [#15244](https://github.com/OpenHands/OpenHands/pull/15244) | Prevent workspace archive loss when deleting conversations with sub-conversations | closed (feedback incorporated) |
 | [bentoml/BentoML](https://github.com/bentoml/BentoML) | [#5654](https://github.com/bentoml/BentoML/pull/5654) | fix: apply timeout/max_concurrency middleware to mounted FastAPI/ASGI… | closed (feedback incorporated) |
-| [huggingface/transformers](https://github.com/huggingface/transformers) | [#47247](https://github.com/huggingface/transformers/pull/47247) | Fix FA2 long-context perf regression from removed .item() sync (#46693) | closed (feedback incorporated) |
-| [huggingface/transformers](https://github.com/huggingface/transformers) | [#47215](https://github.com/huggingface/transformers/pull/47215) | Fix FA2 long-context perf regression (#46693) | closed (feedback incorporated) |
+| [bentoml/BentoML](https://github.com/bentoml/BentoML) | [#5657](https://github.com/bentoml/BentoML/pull/5657) | fix: sanitize docker.env values to prevent Dockerfile injection | closed (feedback incorporated) |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#32896](https://github.com/BerriAI/litellm/pull/32896) | Support max_retries for non-OpenAI/Azure providers | closed (feedback incorporated) |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#59883](https://github.com/BerriAI/litellm/pull/59883) | fix(proxy): preserve known cost and usage on post-call rejection | in review |
 | [huggingface/transformers](https://github.com/huggingface/transformers) | [#47214](https://github.com/huggingface/transformers/pull/47214) | Fix thread-safety of fast (Rust-backed) tokenizers (Issue #47085) | closed (feedback incorporated) |
-| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#37433](https://github.com/langchain-ai/langchain/pull/37433) | fix(core): prevent all LangSmith identity string fields from concatenating in merge_dicts | closed (feedback incorporated) |
-| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#37432](https://github.com/langchain-ai/langchain/pull/37432) | docs(qdrant, chroma, core): fix missing await in asimilarity_search docstring examples | closed (feedback incorporated) |
-| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#37431](https://github.com/langchain-ai/langchain/pull/37431) | fix(langchain): glob_search returns files in arbitrary order despite … | closed (feedback incorporated) |
+| [huggingface/transformers](https://github.com/huggingface/transformers) | [#47215](https://github.com/huggingface/transformers/pull/47215) | Fix FA2 long-context perf regression (#46693) | closed (feedback incorporated) |
+| [huggingface/transformers](https://github.com/huggingface/transformers) | [#47247](https://github.com/huggingface/transformers/pull/47247) | Fix FA2 long-context perf regression from removed .item() sync (#46693) | closed (feedback incorporated) |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#37430](https://github.com/langchain-ai/langchain/pull/37430) | Feature/perl beast mode | closed (feedback incorporated) |
-| [microsoft/physical-ai-toolchain](https://github.com/microsoft/physical-ai-toolchain) | [#691](https://github.com/microsoft/physical-ai-toolchain/pull/691) | fix(ci): repair ERE regex in pr-validation path filter | merged ✅ |
+| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#37431](https://github.com/langchain-ai/langchain/pull/37431) | fix(langchain): glob_search returns files in arbitrary order despite … | closed (feedback incorporated) |
+| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#37432](https://github.com/langchain-ai/langchain/pull/37432) | docs(qdrant, chroma, core): fix missing await in asimilarity_search docstring examples | closed (feedback incorporated) |
+| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | [#37433](https://github.com/langchain-ai/langchain/pull/37433) | fix(core): prevent all LangSmith identity string fields from concatenating in merge_dicts | closed (feedback incorporated) |
 | [microsoft/physical-ai-toolchain](https://github.com/microsoft/physical-ai-toolchain) | [#690](https://github.com/microsoft/physical-ai-toolchain/pull/690) | fix(devcontainer): add postgresql-client and redis-tools to onCreateCommand | merged ✅ |
+| [microsoft/physical-ai-toolchain](https://github.com/microsoft/physical-ai-toolchain) | [#691](https://github.com/microsoft/physical-ai-toolchain/pull/691) | fix(ci): repair ERE regex in pr-validation path filter | merged ✅ |
+| [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | [#15244](https://github.com/OpenHands/OpenHands/pull/15244) | Prevent workspace archive loss when deleting conversations with sub-conversations | closed (feedback incorporated) |
 <!-- LEDGER:END -->
 
 <sub>Active targets: [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) · [`BerriAI/litellm`](https://github.com/BerriAI/litellm) · [`vllm-project/vllm`](https://github.com/vllm-project/vllm) · [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands). The ledger above is maintained weekly by CI.</sub>

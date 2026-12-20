@@ -65,7 +65,7 @@ def render(items: list[dict]) -> list[str]:
         "| Repository | PR | Subsystem & Invariant Fixed | Status |",
         "|---|---|---|---|",
     ]
-    ordered = sorted(items, key=lambda i: (i["created_at"], i["number"]), reverse=True)
+    ordered = sorted(items, key=lambda i: (repo_name(i).lower(), i["number"]))
     for item in ordered:
         repo = repo_name(item)
         title = item["title"].replace("|", "\\|")
