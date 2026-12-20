@@ -24,11 +24,12 @@ to an artifact doesn't exist.
 <!-- OSS_LEDGER_START -->
 | Repository | PR / Commit | Subsystem & Invariant Fixed | Status |
 |---|---|---|---|
-| [BerriAI/litellm](https://github.com/BerriAI/litellm) | `max_retries` support (+318 / −12) | Retry semantics for non-OpenAI/Azure providers (Anthropic, Cohere, Bedrock, Vertex) | in review (11 reviews) |
-| [BerriAI/litellm](https://github.com/BerriAI/litellm) | security issue | Dockerfile injection via unsanitized `docker.env` dict values | reported (2 comments) |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#32896](https://github.com/BerriAI/litellm/pull/32896) | Retry semantics for non-OpenAI/Azure providers (Anthropic wired; unwired providers raise `UnsupportedParamsError`) | closed Oct 18, 2026 |
+| [BerriAI/litellm](https://github.com/BerriAI/litellm) | [#59883](https://github.com/BerriAI/litellm/pull/59883) | Preserve known cost and usage on post-call rejection | open since Dec 19, 2026 |
+| [bentoml/BentoML](https://github.com/bentoml/BentoML) | [#5657](https://github.com/bentoml/BentoML/pull/5657) | Dockerfile injection via unsanitized `docker.env` dict values | closed Nov 25, 2026 |
 <!-- OSS_LEDGER_END -->
 
-<sub>Active targets: [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) · [`BerriAI/litellm`](https://github.com/BerriAI/litellm) · [`vllm-project/vllm`](https://github.com/vllm-project/vllm) · [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands). The ledger above is updated as PRs merge — `oss_factory.py ledger` rewrites only the marked block.</sub>
+<sub>Active targets: [`pydantic/pydantic-ai`](https://github.com/pydantic/pydantic-ai) · [`BerriAI/litellm`](https://github.com/BerriAI/litellm) · [`vllm-project/vllm`](https://github.com/vllm-project/vllm) · [`OpenHands/OpenHands`](https://github.com/OpenHands/OpenHands). The ledger above is maintained weekly by CI.</sub>
 
 ---
 
@@ -38,10 +39,10 @@ One vertical stack: GPU kernels up to multi-provider routing. Each row's proof i
 
 | System | Layer | Core Mechanism | Verified Proof |
 |---|---|---|---|
-| [`llm-gateway`](https://github.com/ammmanism/llm-gateway) | Gateway | FastAPI proxy · atomic Redis-Lua budget reservation · two-tier SHA-256 exact + FAISS semantic cache · OTLP/Grafana | **10.5 ms p50** overhead (500 paired samples) · **$0.00 overspend** across 200 concurrent reservations · **0% hard-negative FP** at 0.85 · 130 tests |
-| [`miniserve`](https://github.com/ammmanism/miniserve) | Engine | Continuous batching · paged KV-cache · speculative decoding · async CPU/GPU overlap | **200/200 HuggingFace greedy parity** · **217+ tests** passing |
+| [`llm-gateway`](https://github.com/ammmanism/llm-gateway) | Gateway | FastAPI proxy · atomic Redis-Lua budget reservation · two-tier SHA-256 exact + FAISS semantic cache · OTLP/Grafana | **10.5 ms p50** overhead (500 paired samples) · **$0.00 overspend** across 200 concurrent reservations · **0% hard-negative FP** at 0.85 · 217 passed, 13 skipped |
+| [`miniserve`](https://github.com/ammmanism/miniserve) | Engine | Continuous batching · paged KV-cache · async CPU/GPU overlap | **200/200 HuggingFace greedy parity gate** |
 | [`kv-quant`](https://github.com/ammmanism/kv-quant) | KV quantization | INT4/FP8 KV-cache quantization · fused Split-K Triton attention kernels · per-head sensitivity maps | Layout-drift CI gates · SHA-256 benchmark CSV manifests · quality-cliff detection |
-| [`agent-serve`](https://github.com/ammmanism/agent-serve) | Routing | Prefix-aware agent router · discrete-event simulator · CHBL bounded loads + EDF scheduling | Hypothesis property-based tests · **>2% CI regression gate** |
+| [`agent-serve`](https://github.com/ammmanism/agent-serve) | Routing | Prefix-aware agent router · discrete-event simulator · CHBL bounded loads + EDF scheduling · MCP 2026-07-28 playground (one `docker run`) | Hypothesis property-based tests · **>2% CI regression gate** |
 | [`fast-gpt-lab`](https://github.com/ammmanism/fast-gpt-lab) | Training & kernels | From-scratch GPT · SwiGLU/RoPE · fused Triton LayerNorm crossover · KV-cached decoding | **2.25×** decode (83.053 vs 186.47 ms/token) · Triton LN wins only above M≈4096 · 124M at **2922.7 tok/s** on T4 — all from committed `benchmarks/results/*.csv` |
 
 ---
