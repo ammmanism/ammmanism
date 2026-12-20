@@ -1,0 +1,48 @@
+name: Ledger sync
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Monday 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rewrite the ledger block
+        id: sync
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/sync_ledger.py
+          if git diff --quiet -- README.md; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open a PR if the ledger changed
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="chore/ledger-sync-${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          git commit -am "chore(ledger): sync upstream OSS ledger from GitHub API"
+          git push -u origin "$branch"
+          gh pr create \
+            --title "chore(ledger): weekly upstream OSS ledger sync" \
+            --body "Automated sync from the GitHub search API. Only the block between the ledger markers changed." \
+            --base main --head "$branch"
